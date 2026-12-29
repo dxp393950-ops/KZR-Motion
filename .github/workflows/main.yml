@@ -7,13 +7,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip, Fix Resources, Rename and Set Icon
         run: |
-          unzip -o "MotionBlur(2).zip"
+          unzip -o "MotionBlur.zip"
           mv MotionBlur/* .
           mv MotionBlur/.* . 2>/dev/null || true
           cat << 'EOF' > app/src/main/res/values/strings.xml
           <resources>
-              <string name="app_name">KZR MOHIN BLOR</string>
-              <string name="pick_video">Pick Video</string>
+            <string name="app_name">KZR MOHIN BLOR</string>
+            <string name="pick_video">Pick Video</string>
           </resources>
           EOF
           if [ -f "icon.png" ]; then
