@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip, Fix Resources, Rename and Set Icon
         run: |
-          unzip -o "MotionBlur(1).zip"
+          unzip -o "MotionBlur(2).zip"
           mv MotionBlur/* .
           mv MotionBlur/.* . 2>/dev/null || true
           cat << 'EOF' > app/src/main/res/values/strings.xml
@@ -16,7 +16,6 @@ jobs:
               <string name="pick_video">Pick Video</string>
           </resources>
           EOF
-          find app/src/main/java -name "*.kt" -exec sed -i 's/\([^.]\)pick_video/\1"Pick Video"/g' {} +
           if [ -f "icon.png" ]; then
             rm -rf app/src/main/res/mipmap-*
             mkdir -p app/src/main/res/mipmap-xxxhdpi
