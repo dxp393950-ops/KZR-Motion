@@ -1,0 +1,32 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip, Rename and Set Icon
+        run: |
+          unzip -o "MotionBlur(1).zip"
+          mv MotionBlur/* .
+          mv MotionBlur/.* . 2>/dev/null || true
+          echo '<resources><string name="app_name">KZR MOHIN BLOR</string></resources>' > app/src/main/res/values/strings.xml
+          if [ -f "icon.png" ]; then
+            rm -rf app/src/main/res/mipmap-*
+            mkdir -p app/src/main/res/mipmap-xxxhdpi
+            cp icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            cp icon.png app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build APK
+        run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KZR-MOHIN-BLOR-APK
+          path: app/build/outputs/apk/debug/*.apk
