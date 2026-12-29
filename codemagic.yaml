@@ -1,0 +1,14 @@
+workflows:
+  android-workflow:
+    name: Build MotionBlur APK
+    max_build_duration: 15
+    scripts:
+      - name: Unzip and build APK
+        script: |
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          unzip -o "$ZIP_FILE" -d extracted
+          cd extracted/MotionBlur
+          chmod +x gradlew
+          ./gradlew assembleDebug
+    artifacts:
+      - extracted/MotionBlur/app/build/outputs/apk/debug/*.apk
